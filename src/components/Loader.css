@@ -1,0 +1,169 @@
+/* ============================================
+   Loader — Spinner, Skeleton & Full-page Loader
+   ============================================ */
+
+/* ---------- Spinning ring ---------- */
+.loader-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader-spinner__ring {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 3px solid var(--border-primary);
+  border-top-color: var(--accent-primary);
+  animation: loaderSpin 0.8s linear infinite;
+}
+
+.loader-spinner__ring--sm {
+  width: 20px;
+  height: 20px;
+  border-width: 2px;
+}
+
+.loader-spinner__ring--lg {
+  width: 48px;
+  height: 48px;
+  border-width: 4px;
+}
+
+@keyframes loaderSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Pulsing dots ---------- */
+.loader-dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.loader-dots__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  animation: loaderPulse 1.2s ease-in-out infinite;
+}
+
+.loader-dots__dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.loader-dots__dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes loaderPulse {
+  0%, 80%, 100% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ---------- Full-page overlay ---------- */
+.loader-fullpage {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: var(--bg-primary);
+}
+
+.loader-fullpage__text {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Inline loader ---------- */
+.loader-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.loader-inline__text {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Skeleton shimmer ---------- */
+.skeleton {
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--text-primary) 5%, transparent) 50%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Skeleton shape helpers */
+.skeleton--text {
+  height: 14px;
+  width: 100%;
+}
+
+.skeleton--text-sm {
+  height: 12px;
+  width: 60%;
+}
+
+.skeleton--heading {
+  height: 22px;
+  width: 40%;
+}
+
+.skeleton--circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.skeleton--card {
+  height: 100px;
+  width: 100%;
+  border-radius: var(--radius-lg);
+}
+
+.skeleton--row {
+  height: 48px;
+  width: 100%;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.5rem;
+}

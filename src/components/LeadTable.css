@@ -1,0 +1,151 @@
+/* ============================================
+   LeadTable — Premium dark data table
+   ============================================ */
+
+.lead-table-wrapper {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.lead-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+/* Header */
+.lead-table thead th {
+  padding: 0.875rem 1rem;
+  text-align: left;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-primary);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* Rows */
+.lead-table tbody tr {
+  border-bottom: 1px solid color-mix(in srgb, var(--border-primary) 50%, transparent);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+/* Alternating rows */
+.lead-table tbody tr:nth-child(even) {
+  background: color-mix(in srgb, var(--bg-tertiary) 30%, transparent);
+}
+
+.lead-table tbody tr:hover {
+  background: color-mix(in srgb, var(--accent-primary) 6%, transparent);
+}
+
+.lead-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+/* Cells */
+.lead-table tbody td {
+  padding: 0.75rem 1rem;
+  color: var(--text-secondary);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Name column — emphasized */
+.lead-table__name {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Email column */
+.lead-table__email {
+  color: var(--text-muted);
+}
+
+/* Phone column */
+.lead-table__phone {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Date column */
+.lead-table__date {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+/* Source / campaign */
+.lead-table__source {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Empty state ---------- */
+.lead-table__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 0.75rem;
+}
+
+.lead-table__empty-icon {
+  color: var(--text-muted);
+  opacity: 0.3;
+}
+
+.lead-table__empty-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.lead-table__empty-text {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Skeleton loading rows ---------- */
+.lead-table__skeleton-row td {
+  padding: 0.75rem 1rem;
+}
+
+.lead-table__skeleton-bar {
+  height: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-tertiary);
+  position: relative;
+  overflow: hidden;
+}
+
+.lead-table__skeleton-bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--text-primary) 5%, transparent) 50%,
+    transparent 100%
+  );
+  animation: skeletonShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes skeletonShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}

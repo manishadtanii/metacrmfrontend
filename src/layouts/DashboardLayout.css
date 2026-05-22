@@ -1,0 +1,52 @@
+/*  ═══════════════════════════════════════════════════════════
+    DashboardLayout.css — Main app shell layout
+    ═══════════════════════════════════════════════════════════ */
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.layout__main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  transition: margin-left var(--transition-slow);
+}
+
+.layout--collapsed .layout__main {
+  margin-left: var(--sidebar-collapsed);
+}
+
+.layout__content {
+  flex: 1;
+  padding: 28px;
+  animation: fadeIn var(--transition-normal) ease;
+}
+
+
+/* ── Mobile overlay when sidebar is open ─────────────────── */
+.layout__overlay {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .layout__main {
+    margin-left: 0;
+  }
+
+  .layout--collapsed .layout__main {
+    margin-left: 0;
+  }
+
+  .layout__overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 90;
+    animation: fadeIn var(--transition-fast) ease;
+  }
+}

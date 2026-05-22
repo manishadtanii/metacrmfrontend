@@ -1,0 +1,170 @@
+/* ============================================
+   SettingsPage — Settings & configuration
+   ============================================ */
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 720px;
+}
+
+.settings-page__title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Glass card section */
+.settings-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-primary);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  transition: border-color var(--transition-normal);
+}
+
+.settings-card:hover {
+  border-color: var(--border-hover);
+}
+
+.settings-card__header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.settings-card__icon {
+  color: var(--accent-primary);
+}
+
+.settings-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Field rows */
+.settings-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border-primary) 50%, transparent);
+}
+
+.settings-field:last-child {
+  border-bottom: none;
+}
+
+.settings-field__label {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+}
+
+.settings-field__value {
+  font-size: 0.8125rem;
+  color: var(--text-primary);
+  font-family: 'Inter', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.settings-field__value--masked {
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.settings-field__value--mono {
+  background: var(--bg-tertiary);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  word-break: break-all;
+  max-width: 320px;
+  color: var(--text-muted);
+}
+
+/* Connection status indicator */
+.settings-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.settings-status__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.settings-status--connected .settings-status__dot {
+  background: var(--status-converted);
+  box-shadow: 0 0 8px var(--status-converted);
+}
+
+.settings-status--connected {
+  color: var(--status-converted);
+}
+
+.settings-status--disconnected .settings-status__dot {
+  background: var(--status-lost);
+  box-shadow: 0 0 8px var(--status-lost);
+}
+
+.settings-status--disconnected {
+  color: var(--status-lost);
+}
+
+/* Toggle switch */
+.settings-toggle {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.settings-toggle input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.settings-toggle__track {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border-primary);
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+.settings-toggle__track::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: transform var(--transition-fast), background var(--transition-fast);
+}
+
+.settings-toggle input:checked + .settings-toggle__track {
+  background: color-mix(in srgb, var(--accent-primary) 25%, transparent);
+  border-color: var(--accent-primary);
+}
+
+.settings-toggle input:checked + .settings-toggle__track::after {
+  transform: translateX(20px);
+  background: var(--accent-primary);
+}

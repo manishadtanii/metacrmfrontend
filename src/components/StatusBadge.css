@@ -1,0 +1,78 @@
+/* ============================================
+   StatusBadge — Pill badge for lead status
+   ============================================ */
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  line-height: 1.4;
+  transition: opacity var(--transition-fast);
+}
+
+/* Dot indicator before text */
+.status-badge__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ---- Status variants ---- */
+
+/* New — blue */
+.status-badge--new {
+  background: color-mix(in srgb, var(--status-new) 15%, transparent);
+  color: var(--status-new);
+}
+.status-badge--new .status-badge__dot {
+  background: var(--status-new);
+  box-shadow: 0 0 6px var(--status-new);
+}
+
+/* Contacted — amber */
+.status-badge--contacted {
+  background: color-mix(in srgb, var(--status-contacted) 15%, transparent);
+  color: var(--status-contacted);
+}
+.status-badge--contacted .status-badge__dot {
+  background: var(--status-contacted);
+  box-shadow: 0 0 6px var(--status-contacted);
+}
+
+/* Qualified — purple */
+.status-badge--qualified {
+  background: color-mix(in srgb, var(--status-qualified) 15%, transparent);
+  color: var(--status-qualified);
+}
+.status-badge--qualified .status-badge__dot {
+  background: var(--status-qualified);
+  box-shadow: 0 0 6px var(--status-qualified);
+}
+
+/* Converted — emerald */
+.status-badge--converted {
+  background: color-mix(in srgb, var(--status-converted) 15%, transparent);
+  color: var(--status-converted);
+}
+.status-badge--converted .status-badge__dot {
+  background: var(--status-converted);
+  box-shadow: 0 0 6px var(--status-converted);
+}
+
+/* Lost — red */
+.status-badge--lost {
+  background: color-mix(in srgb, var(--status-lost) 15%, transparent);
+  color: var(--status-lost);
+}
+.status-badge--lost .status-badge__dot {
+  background: var(--status-lost);
+  box-shadow: 0 0 6px var(--status-lost);
+}

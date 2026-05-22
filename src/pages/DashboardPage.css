@@ -1,0 +1,83 @@
+/* ============================================
+   DashboardPage — Main dashboard layout
+   ============================================ */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Welcome header */
+.dashboard__welcome {
+  margin-bottom: 0.25rem;
+}
+
+.dashboard__welcome-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.dashboard__welcome-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* Stats grid — 4 columns */
+.dashboard__stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1024px) {
+  .dashboard__stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .dashboard__stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Chart section */
+.dashboard__chart {
+  width: 100%;
+}
+
+/* Recent leads section */
+.dashboard__recent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.dashboard__recent-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dashboard__recent-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.dashboard__recent-link {
+  font-size: 0.8125rem;
+  color: var(--accent-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.dashboard__recent-link:hover {
+  color: var(--accent-primary-hover);
+  text-decoration: underline;
+}
